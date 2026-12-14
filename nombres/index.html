@@ -1,0 +1,469 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Les nombres en français</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout : une page de cahier Seyès projetée sur la télé — en-tête (niveau + activités), scène centrale, barre des équipes */
+:root{
+  --paper:#FBFBF6; --seyes:#D3E2F3; --seyes-strong:#B5CDEA; --margin:#E07070;
+  --ink:#1D2752; --ink-soft:#4F5A86; --pen:#2B59C3; --pen-soft:#E3EAFB; --marker:#FFE36E;
+  --ok:#23945A; --ok-soft:#DDF3E6; --no:#C93B3B; --no-soft:#FBE3E3;
+  --c-ai:#D9473F; --c-ei:#E98A12; --c-oi:#1E9A5C; --c-ou:#2F76D2; --c-au:#8A52CC; --c-eu:#D2438F; --c-eau:#0C9696;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --dot:clamp(10px,1.7vh,22px);
+  color-scheme:light;
+}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(16px,min(1.3vw,2.3vh),30px);
+  background-image:
+    linear-gradient(90deg,transparent 7px,var(--margin) 7px,var(--margin) 9px,transparent 9px),
+    repeating-linear-gradient(180deg,transparent 0 31px,var(--seyes-strong) 31px 32px),
+    repeating-linear-gradient(180deg,transparent 0 7px,var(--seyes) 7px 8px);
+  background-attachment:local}
+.wrap{min-height:100%;display:flex;flex-direction:column;gap:14px;padding-block:14px 18px;
+  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+main > section.panel{flex:1}
+.et{display:inline-block;line-height:1;padding:0 .12em .08em;border-radius:.15em;background:var(--marker);color:var(--ink);box-shadow:0 0 0 3px #D9B300}
+.etnote{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,min(3.8vh,2.6vw),3rem);line-height:1.25;color:var(--ink);background:#FFF6D6;border:3px dashed #D9B300;border-radius:16px;padding:.2em .7em}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,2.6vw,2.6rem);line-height:1;margin:0;color:var(--ink);text-wrap:balance}
+h1 span{color:var(--pen)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.chip{font-family:var(--display);font-weight:700;font-size:1.05em;padding:.35em .9em;border-radius:999px;background:#fff;border:2px solid var(--seyes-strong);color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip small{font-family:var(--body);font-weight:700;opacity:.8;margin-left:.3em}
+nav.modes{display:flex;flex-wrap:wrap;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:0}
+.tab{font-family:var(--display);font-weight:700;font-size:1.15em;padding:.35em 1em .25em;border-radius:12px 12px 0 0;background:var(--pen-soft);color:var(--ink-soft)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+main{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:rgba(255,255,255,.88);border:2px solid var(--seyes-strong);border-radius:18px;padding:18px clamp(14px,2vw,28px);min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font-family:var(--display);font-weight:700;font-size:1.1em;padding:.45em 1.1em;border-radius:14px;background:var(--pen);color:#fff;box-shadow:0 3px 0 #1C3E8E}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1C3E8E}
+.btn.ghost{background:#fff;color:var(--pen);border:2px solid var(--pen);box-shadow:none}
+.btn.big{font-size:1.5em;padding:.4em 1.3em}
+.btn[disabled]{opacity:.45;cursor:default}
+.muted{color:var(--ink-soft)}
+.hint{font-weight:700;color:var(--ink-soft)}
+/* nombre affiché */
+.digits{font-family:var(--display);font-weight:800;line-height:.95;color:var(--ink);font-variant-numeric:tabular-nums;font-size:clamp(5rem,min(24vh,20vw),22rem)}
+.word{font-family:var(--display);font-weight:700;font-size:clamp(2rem,min(9vh,6.5vw),8rem);line-height:1.1;color:var(--ink);text-wrap:balance}
+.vc{display:inline-block;line-height:1;padding:0 .05em .08em;border-radius:.15em;color:#fff}
+.vc-ai{background:var(--c-ai)}.vc-ei{background:var(--c-ei)}.vc-oi{background:var(--c-oi)}.vc-ou{background:var(--c-ou)}
+.vc-au{background:var(--c-au)}.vc-eu{background:var(--c-eu)}.vc-eau{background:var(--c-eau)}
+.formula{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,min(5.5vh,3.5vw),4rem);color:var(--pen)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800}
+.legend b{font-family:var(--display);color:#fff;border-radius:8px;padding:.05em .5em;font-size:1.1em}
+/* dessin : barres de dix + points */
+.viz{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.bar{display:grid;grid-template-rows:repeat(10,1fr);gap:3px;padding:4px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.bar i,.dots i{display:block;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--pen)}
+.bar.sixty i{background:var(--c-oi)} .bar.extra i{background:var(--c-ei)} .bar.vingt i{background:var(--c-au)}
+.dots{display:grid;grid-template-columns:repeat(2,var(--dot));gap:3px;align-content:end}
+.dots i{background:var(--c-ai)}
+.group20{display:flex;gap:4px;padding:6px;border:2px dashed var(--c-au);border-radius:10px}
+/* tuiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(5.2em,14vh),1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:.45em .3em;border-radius:14px;background:#fff;border:2px solid var(--seyes-strong);min-width:0}
+.tile b{font-family:var(--display);font-weight:800;font-size:clamp(2.1em,7vh,5.5rem);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tile span{font-weight:800;font-size:clamp(.8em,2.4vh,1.7rem);color:var(--ink-soft);text-align:center;line-height:1.15;overflow-wrap:anywhere}
+.tile.on{border-color:var(--pen);background:var(--pen-soft)}
+.tile.called{background:var(--marker);border-color:#D9B300}
+.tiles.compact{grid-template-columns:repeat(auto-fill,minmax(max(3.4em,8.5vh),1fr));gap:8px}
+.tiles.compact .tile b{font-size:clamp(1.5em,4.4vh,3.4rem)}
+/* comprendre */
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps i{width:14px;height:14px;border-radius:50%;background:var(--seyes-strong)}
+.steps i.on{background:var(--pen)}
+.lesson{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+.lesson h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,min(6.5vh,4.2vw),5rem);margin:0;line-height:1.1;text-wrap:balance}
+.rule{font-size:clamp(1.35em,3.8vh,2.8rem);font-weight:700;line-height:1.35;max-width:32em}
+.rule em{font-style:normal;background:var(--marker);padding:0 .15em;border-radius:4px}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:52vh}
+/* équipes */
+.teams{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.team{display:flex;align-items:center;gap:10px;padding:.35em .7em;border-radius:14px;background:#fff;border:3px solid var(--tc);min-width:0}
+.team.turn{background:var(--tc);color:#fff}
+.team .nm{font-family:var(--display);font-weight:800;font-size:1.15em}
+.team .sc{font-family:var(--display);font-weight:800;font-size:2em;font-variant-numeric:tabular-nums;min-width:1.4em;text-align:center}
+.team button{width:1.7em;height:1.7em;border-radius:50%;background:var(--paper);color:var(--ink);font-weight:800;font-size:1.1em;border:2px solid var(--tc)}
+.teams-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* jeux */
+.big-q{font-family:var(--display);font-weight:800;font-size:clamp(5rem,min(28vh,20vw),20rem);line-height:1;color:var(--seyes-strong)}
+.feedback{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,min(10vh,7vw),8rem);line-height:1}
+.feedback.plus{color:var(--ok)} .feedback.moins{color:var(--no)} .feedback.win{color:var(--pen)}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,4.2em));gap:8px}
+.pad button{font-family:var(--display);font-weight:800;font-size:1.9em;padding:.15em 0;border-radius:12px;background:#fff;border:2px solid var(--ink)}
+.pad button.act{background:var(--ink);color:#fff;font-size:1em;overflow-wrap:anywhere}
+.guess{font-family:var(--display);font-weight:800;font-size:clamp(3rem,min(16vh,10vw),11rem);min-width:2.4em;text-align:center;border-bottom:5px solid var(--ink);line-height:1}
+.track{position:relative;height:26px;border-radius:13px;background:var(--seyes);overflow:hidden;width:100%}
+.track div{position:absolute;top:0;bottom:0;background:var(--marker);border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.hist{display:flex;flex-wrap:wrap;gap:8px}
+.hist span{font-family:var(--display);font-weight:800;font-size:1.3em;padding:.1em .6em;border-radius:10px;background:#fff;border:2px solid var(--seyes-strong)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:60em}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:.5em .9em;border-radius:16px;background:#fff;border:3px solid var(--ink);font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,min(5.5vh,3.6vw),4rem);line-height:1.1;min-width:0}
+.opt kbd{font-family:var(--display);flex:none;width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-size:.7em}
+.opt.good{background:var(--ok-soft);border-color:var(--ok)}
+.opt.bad{background:var(--no-soft);border-color:var(--no)}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.note{font-weight:700;color:var(--no)}
+.copy-title{font-family:var(--display);font-weight:800;font-size:clamp(2rem,min(6.5vh,4.2vw),5rem);margin:0;line-height:1.1;color:var(--pen)}
+.copy-title small{font-size:.55em;color:var(--ink-soft)}
+.copy-title{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.18em}
+.copy-date{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,min(5.4vh,3.6vw),4.4rem);color:var(--ink);text-align:right}
+.cnav{justify-content:flex-end;margin-top:auto;opacity:.75}
+.cnav .btn{font-size:.9em;padding:.2em .8em}
+.copy{display:flex;flex-direction:column;max-width:60rem}
+.copy-line{display:flex;align-items:baseline;gap:.6em;padding:.15em .2em;border-bottom:2px solid var(--seyes-strong);min-width:0}
+.copy-line b{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,min(7.5vh,5vw),6rem);min-width:1.8em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.copy-line span{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,min(6.8vh,4.6vw),5.5rem);min-width:0;overflow-wrap:anywhere}
+.copy-line .vc,.copy-rules .vc{border-radius:6px;padding:0 .04em;color:#fff}
+.copy-rules{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:.5em;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,min(4.8vh,3.1vw),3.8rem);line-height:1.25}
+@media (max-width:820px){.copy{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+@media (max-width:820px){.lesson,.split{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.pad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{from{transform:scale(.85);opacity:.3}to{transform:none;opacity:1}}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Les nombres <span>en français</span></h1>
+    <div class="chips" id="levels" role="group" aria-label="Niveau"></div>
+    <label class="hint" style="margin-left:auto;display:flex;align-items:center;gap:6px">Voix <select id="voiceSel" class="chip" style="max-width:14em"></select></label>
+    <button class="btn ghost" id="fs">⛶ Plein écran</button>
+  </header>
+  <nav class="modes" id="modes" role="tablist"></nav>
+  <main id="main"></main>
+  <div class="teams-bar panel" id="teamsBar" hidden>
+    <div class="teams" id="teams"></div>
+    <div class="row"><span class="hint">Équipes :</span>
+      <button class="btn ghost" id="tMinus" aria-label="Une équipe de moins">−</button>
+      <button class="btn ghost" id="tPlus" aria-label="Une équipe de plus">+</button>
+      <button class="btn ghost" id="tReset">Remettre à 0</button></div>
+  </div>
+</div>
+
+<script>
+/* ---------- nombres ---------- */
+const U=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
+const T={2:"vingt",3:"trente",4:"quarante",5:"cinquante",6:"soixante"};
+function fr(n){
+  if(n<20) return U[n];
+  if(n<70){const t=T[Math.floor(n/10)],u=n%10;return u===0?t:u===1?t+" et un":t+"-"+U[u];}
+  if(n<80) return n===71?"soixante et onze":"soixante-"+U[n-60];
+  if(n===80) return "quatre-vingts";
+  if(n<100) return "quatre-vingt-"+U[n-80];
+  return "cent";
+}
+function formula(n){
+  if(n>=17&&n<=19) return `dix-${U[n-10]} = 10 + ${n-10}`;
+  if(n>=70&&n<80) return `${n} = 60 + ${n-60}`;
+  if(n===80) return `80 = 4 × 20`;
+  if(n>80&&n<90) return `${n} = 4 × 20 + ${n-80}`;
+  if(n>=90&&n<100) return `${n} = 4 × 20 + ${n-80}`;
+  return "";
+}
+const VC=/eau|ai|ei|oi|ou|au|eu/g;
+function hl(w){return w.replace(VC,m=>`<span class="vc vc-${m}">${m}</span>`).replace(/ et /g,' <span class="et">et</span> ');}
+function etNote(n){
+  if([21,31,41,51,61,71].includes(n)) return `<div class="etnote">Le nombre finit par <b>1</b> → on dit <span class="et">et</span> (sans trait d’union)</div>`;
+  if(n===81||n===91) return `<div class="etnote">Attention : avec <b>quatre-vingt</b>, pas de « et » !</div>`;
+  return "";
+}
+function viz(n){
+  if(n===0) return `<div class="viz"><span class="hint">zéro : rien !</span></div>`;
+  let h='<div class="viz" aria-hidden="true">';
+  const bar=(cls)=>`<div class="bar ${cls}">${'<i></i>'.repeat(10)}</div>`;
+  const dots=(k)=>k?`<div class="dots">${'<i></i>'.repeat(k)}</div>`:'';
+  if(n>=80&&n<100){ for(let g=0;g<4;g++) h+=`<div class="group20">${bar('vingt')+bar('vingt')}</div>`;
+    const r=n-80; h+= (r>=10?bar('extra'):'') + dots(r%10);}
+  else if(n>=70&&n<80){ for(let i=0;i<6;i++) h+=bar('sixty'); h+=bar('extra')+dots(n-70);}
+  else if(n===100){ for(let i=0;i<10;i++) h+=bar('');}
+  else { for(let i=0;i<Math.floor(n/10);i++) h+=bar(''); h+=dots(n%10);}
+  return h+'</div>';
+}
+/* ---------- voix ---------- */
+let voice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)); let saved=null; try{saved=localStorage.getItem('voix');}catch(e){}
+  voice=vs.find(v=>v.name===saved)||vs.find(v=>/google/i.test(v.name)&&/fr.FR/i.test(v.lang))||vs.find(v=>/google/i.test(v.name))||vs.find(v=>/^fr(-|_)FR/i.test(v.lang))||vs[0]||null;
+  const sel=document.getElementById('voiceSel'); if(!sel) return;
+  sel.innerHTML=vs.length?vs.map(v=>`<option value="${v.name}" ${voice&&v.name===voice.name?'selected':''}>${v.name.replace(/^Microsoft |^Google /,m=>m)}</option>`).join(''):'<option>Pas de voix française</option>';
+  sel.onchange=()=>{voice=vs.find(v=>v.name===sel.value)||voice; try{localStorage.setItem('voix',sel.value);}catch(e){} say('Bonjour ! Un, deux, trois.');};
+}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
+function say(text,slow){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text));u.lang="fr-FR";if(voice)u.voice=voice;u.rate=slow?.6:.85;speechSynthesis.speak(u);}catch(e){}
+}
+const sayN=(n,slow)=>say(fr(n),slow);
+/* ---------- état ---------- */
+const LEVELS=[{id:1,lo:0,hi:30,label:"Niveau 1",r:"0 – 30"},{id:2,lo:31,hi:69,label:"Niveau 2",r:"31 – 69"},{id:3,lo:70,hi:100,label:"Niveau 3",r:"70 – 100"}];
+const MODES=[["comprendre","Comprendre"],["ecouter","Écouter et répéter"],["cahier","Cahier"],["dictee","Dictée"],["mystere","Nombre mystère"],["bingo","Bingo"],["quiz","Quiz"]];
+const TEAMCOLORS=["#2B59C3","#D9473F","#1E9A5C","#E98A12","#8A52CC","#0C9696"];
+const S={level:0,mode:"comprendre",teams:[0,0,0,0],tries:[0,0,0,0],turn:0,all:false};
+const lv=()=>LEVELS[S.level];
+const range=()=>{const l=lv();const lo=S.all?0:l.lo;const a=[];for(let i=lo;i<=l.hi;i++)a.push(i);return a;};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const SPK=`<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>`;
+const $=s=>document.querySelector(s);
+const main=$("#main");
+function legend(){return `<div class="legend"><span class="hint">Combinaisons :</span>${["ai","ei","oi","ou","au","eu","eau"].map(k=>`<b class="vc-${k}">${k}</b>`).join("")}</div>`;}
+function rangeToggle(){return `<div class="row"><span class="hint">Nombres :</span>
+  <button class="chip" data-all="0" aria-pressed="${!S.all}">${lv().r}</button>
+  <button class="chip" data-all="1" aria-pressed="${S.all}">0 – ${lv().hi}</button></div>`;}
+function bindRange(cb){main.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{S.all=b.dataset.all==="1";cb();});}
+
+/* ---------- en-tête ---------- */
+function renderHead(){
+  $("#levels").innerHTML=LEVELS.map((l,i)=>`<button class="chip" data-l="${i}" aria-pressed="${i===S.level}">${l.label}<small>${l.r}</small></button>`).join("");
+  $("#levels").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;S.all=false;resetGames();render();});
+  $("#modes").innerHTML=MODES.map(([k,t])=>`<button class="tab" role="tab" data-m="${k}" aria-selected="${k===S.mode}">${t}</button>`).join("");
+  $("#modes").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;render();});
+}
+function renderTeams(){
+  const show=["dictee","mystere","quiz"].includes(S.mode);
+  $("#teamsBar").hidden=!show; if(!show) return;
+  const turnMode=["mystere","quiz"].includes(S.mode);
+  const arr=S.mode==="mystere"?S.tries:S.teams;
+  $("#teams").innerHTML=(S.mode==="mystere"?`<span class="hint" style="align-self:center">Essais · le moins gagne !</span>`:'')+arr.map((s,i)=>`<div class="team ${turnMode&&i===S.turn?'turn':''}" style="--tc:${TEAMCOLORS[i]}">
+     <button data-d="-1" data-t="${i}" aria-label="Moins un point">−</button><span class="nm">Équipe ${i+1}</span>
+     <span class="sc">${s}</span><button data-d="1" data-t="${i}" aria-label="Plus un point">+</button></div>`).join("");
+  $("#teams").querySelectorAll("button").forEach(b=>b.onclick=()=>{const t=+b.dataset.t;arr[t]=Math.max(0,arr[t]+ +b.dataset.d);renderTeams();});
+}
+$("#tPlus").onclick=()=>{if(S.teams.length<6){S.teams.push(0);S.tries.push(0);renderTeams();}};
+$("#tMinus").onclick=()=>{if(S.teams.length>2){S.teams.pop();S.tries.pop();S.turn%=S.teams.length;renderTeams();}};
+$("#tReset").onclick=()=>{if(S.mode==="mystere")S.tries=S.tries.map(()=>0);else S.teams=S.teams.map(()=>0);S.turn=0;renderTeams();};
+function point(){S.teams[S.turn]++;}
+function nextTurn(){S.turn=(S.turn+1)%S.teams.length;}
+
+/* ---------- Comprendre ---------- */
+const L=(n)=>`<b>${n}</b>`;
+const LESSONS={
+1:[
+ {t:"De 0 à 10",r:"On commence par les nombres de base. <em>Écoute</em> et <em>répète</em> chaque nombre.",tiles:[0,1,2,3,4,5,6,7,8,9,10],show:3},
+ {t:"De 11 à 16 : la famille en -ze",r:"Ces six nombres sont spéciaux : on les apprend par cœur. Ils finissent tous en <em>-ze</em>.",tiles:[11,12,13,14,15,16],show:12},
+ {t:"De 17 à 19 : dix + …",r:"Facile : on dit <em>dix</em> + le nombre, avec un trait d’union. 17 = dix-sept.",tiles:[17,18,19],show:17},
+ {t:"20 : vingt — et de 21 à 29",r:"On dit <em>vingt</em> + le nombre avec un trait d’union : vingt-deux. Mais attention : 21 = <em>vingt et un</em>.",tiles:[20,21,22,23,24,25,26,27,28,29],show:21},
+ {t:"30 : trente",r:"Bravo ! Après 29, on arrive à <em>trente</em>. Clique sur les nombres pour réviser de 0 à 30.",tiles:[...Array(31).keys()],show:30,compact:true},
+],
+2:[
+ {t:"Les dizaines",r:"Voici les dizaines. Chaque barre = <em>dix</em>.",tiles:[30,40,50,60],show:40},
+ {t:"21, 31, 41, 51, 61 : le petit mot « et »",r:"Quand le nombre finit par <em>1</em>, on ajoute <em>et</em> : vingt <em>et</em> un, trente <em>et</em> un… Sans trait d’union !",tiles:[21,31,41,51,61],show:31},
+ {t:"Dizaine + trait d’union + nombre",r:"Pour les autres, on met un <em>trait d’union</em> : quarante-cinq, cinquante-huit.",tiles:[32,36,45,48,53,57,64,69],show:45},
+ {t:"Tableau de 31 à 69",r:"Clique sur un nombre pour l’écouter et le répéter.",tiles:Array.from({length:39},(_,i)=>31+i),show:69,compact:true},
+],
+3:[
+ {t:"70 = 60 + 10 : soixante-dix",r:"En français, on ne dit pas « septante » : on dit <em>soixante</em> + 10, 11, 12… 71 = <em>soixante et onze</em>.",tiles:[70,71,72,73,74,75,76,77,78,79],show:74},
+ {t:"80 = 4 × 20 : quatre-vingts",r:"80, c’est <em>quatre fois vingt</em>. Attention : quatre-vingt<em>s</em> avec un s.",tiles:[80],show:80},
+ {t:"De 81 à 89",r:"On dit <em>quatre-vingt</em> + le nombre. Pas de « et » et pas de s : quatre-vingt-un.",tiles:[81,82,83,84,85,86,87,88,89],show:81},
+ {t:"90 = 80 + 10 : quatre-vingt-dix",r:"Comme pour 70 : <em>quatre-vingt</em> + 10, 11, 12… 91 = quatre-vingt-onze.",tiles:[90,91,92,93,94,95,96,97,98,99],show:93},
+ {t:"71, 81, 91 : « et » ou pas ?",r:"<em>71 = soixante et onze</em> : avec « et ». Mais avec 80, pas de « et » : <em>quatre-vingt-un</em>, <em>quatre-vingt-onze</em>.",tiles:[71,81,91],show:71},
+ {t:"100 : cent",r:"On arrive à <em>cent</em> ! Clique sur les nombres pour réviser de 70 à 100.",tiles:Array.from({length:31},(_,i)=>70+i),show:100,compact:true},
+]};
+let step=0, cur=null;
+function bigNumber(n){return `<div class="digits pop">${n}</div><div class="word">${hl(fr(n))}</div>${formula(n)?`<div class="formula">${formula(n)}</div>`:''}${etNote(n)}${viz(n)}
+  <div class="row" style="justify-content:center"><button class="btn" data-say="${n}">${SPK} Écouter</button><button class="btn ghost" data-slow="${n}">Lentement</button></div>`;}
+function bindSay(root=main){root.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>sayN(+b.dataset.say));root.querySelectorAll("[data-slow]").forEach(b=>b.onclick=()=>sayN(+b.dataset.slow,true));}
+function tilesHTML(list,cls,sel){return `<div class="tiles ${cls||''}">${list.map(n=>`<button class="tile ${n===sel?'on':''}" data-n="${n}"><b>${n}</b>${cls?'':`<span>${fr(n)}</span>`}</button>`).join("")}</div>`;}
+function renderComprendre(){
+  const ls=LESSONS[lv().id]; step=Math.min(step,ls.length-1); const s=ls[step]; if(cur===null||!s.tiles.includes(cur)) cur=s.show;
+  main.innerHTML=`<section class="panel lesson">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="steps">${ls.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join("")}</div>
+      <h2>${s.t}</h2><p class="rule" style="margin:0">${s.r}</p>
+      ${tilesHTML(s.tiles,s.compact?'compact':'',cur)}
+      ${legend()}
+      <div class="row"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>← Précédent</button>
+        <button class="btn" id="next" ${step===ls.length-1?'disabled':''}>Suivant →</button></div>
+    </div>
+    <div class="stage" id="show">${bigNumber(cur)}</div></section>`;
+  main.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{cur=+b.dataset.n;renderComprendre();sayN(cur);});
+  $("#prev").onclick=()=>{step--;cur=null;renderComprendre();};
+  $("#next").onclick=()=>{step++;cur=null;renderComprendre();};
+  bindSay();
+}
+
+/* ---------- Écouter et répéter ---------- */
+let earN=null, chorus=null;
+function stopChorus(){if(chorus){clearTimeout(chorus);chorus=null;}}
+function renderEcouter(){
+  const l=lv(); const list=[];for(let i=l.lo;i<=l.hi;i++)list.push(i); if(earN===null||!list.includes(earN)) earN=l.lo;
+  main.innerHTML=`<section class="panel split">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <p class="rule" style="margin:0">Clique sur un nombre : écoute, puis <em>répète tous ensemble</em>.</p>
+      ${tilesHTML(list,'compact',earN)}
+      <div class="row"><button class="btn" id="chorus">${chorus?'⏸ Arrêter':'▶ Chorale : tous les nombres'}</button>
+      <span class="hint">Le nombre passe, la classe répète, puis le suivant.</span></div>
+      ${legend()}
+    </div>
+    <div class="stage">${bigNumber(earN)}</div></section>`;
+  main.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{stopChorus();earN=+b.dataset.n;renderEcouter();sayN(earN);});
+  $("#chorus").onclick=()=>{ if(chorus){stopChorus();renderEcouter();return;}
+    let i=list.indexOf(earN); const run=()=>{earN=list[i];renderEcouter();sayN(earN);i++; chorus= i<list.length?setTimeout(run,3600):null; if(!chorus) renderEcouter();};
+    chorus=1;run(); };
+  bindSay();
+}
+
+/* ---------- Cahier ---------- */
+const RULES={
+1:["0 à 16 : on les apprend par cœur (onze, douze, treize, quatorze, quinze, seize).","17, 18, 19 = dix + 7, 8, 9 → dix-sept, dix-huit, dix-neuf.","21 = vingt et un. 22 à 29 : vingt + trait d’union → vingt-deux."],
+2:["Les dizaines : trente (30), quarante (40), cinquante (50), soixante (60).","31, 41, 51, 61 : on dit « et un » → trente et un.","Les autres : dizaine + trait d’union → quarante-cinq."],
+3:["70 = 60 + 10 → soixante-dix. 71 = soixante et onze.","80 = 4 × 20 → quatre-vingts (avec un s).","81 à 99 : quatre-vingt + le nombre, sans s et sans « et » → quatre-vingt-un, quatre-vingt-dix.","100 = cent."]};
+let cpage=0;
+function renderCahier(){
+  const l=lv(); const list=[];for(let i=l.lo;i<=l.hi;i++)list.push(i);
+  const per=list.length; cpage=0;
+  const last=false;
+  const chunk=list.slice(cpage*per,cpage*per+per);
+  const J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  const d=new Date(); const dj=J[d.getDay()]; const date=`${dj[0].toUpperCase()+dj.slice(1)} ${d.getDate()===1?'1er':d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
+  main.innerHTML=`<section class="panel" style="display:flex;flex-direction:column;gap:14px">
+    ${cpage===0?`<div class="copy-date">${date}</div>`:''}
+    <h2 class="copy-title">${last?'À retenir':`Les nombres de ${l.lo} à ${l.hi}`}</h2>
+    ${last?`<ol class="copy-rules">${RULES[l.id].map(r=>`<li>${hl(r)}</li>`).join("")}</ol>`:
+      `<div class="copy">${chunk.map(n=>`<div class="copy-line"><b>${n}</b><span>${hl(fr(n))}</span></div>`).join("")}</div>`}
+  </section>`;
+}
+
+/* ---------- Dictée ---------- */
+let dict={n:null,shown:false,used:[]};
+function renderDictee(){
+  main.innerHTML=`<section class="panel"><div class="row" style="justify-content:space-between">
+      <p class="rule" style="margin:0">Écoute le nombre. Chaque équipe l’écrit <em>en chiffres</em> sur sa feuille ou au tableau.</p>${rangeToggle()}</div>
+    <div class="stage">
+      ${dict.n===null?`<div class="big-q">?</div><button class="btn big" id="new">Nouveau nombre</button>`:
+        dict.shown?bigNumber(dict.n):`<div class="big-q pop">?</div>
+        <div class="row" style="justify-content:center"><button class="btn big" id="again">${SPK} Réécouter</button><button class="btn ghost" id="slow">Lentement</button><button class="btn big" id="reveal" style="background:var(--ok);box-shadow:0 3px 0 #146B3E">Révéler</button></div>`}
+      ${dict.n!==null&&dict.shown?`<p class="hint">Bonne réponse ? Ajoute un point aux équipes en bas.</p><button class="btn big" id="new">Nombre suivant</button>`:''}
+      ${dict.used.length?`<div class="hist">${dict.used.map(n=>`<span>${n}</span>`).join("")}</div>`:''}
+    </div></section>`;
+  const nw=$("#new"); if(nw) nw.onclick=()=>{const left=range().filter(n=>!dict.used.includes(n)); dict.n=rnd(left.length?left:range()); if(dict.n!==null&&dict.shown!==undefined){} dict.shown=false; renderDictee(); sayN(dict.n);};
+  const a=$("#again"); if(a) a.onclick=()=>sayN(dict.n); const sl=$("#slow"); if(sl) sl.onclick=()=>sayN(dict.n,true);
+  const rv=$("#reveal"); if(rv) rv.onclick=()=>{dict.shown=true;dict.used.push(dict.n);renderDictee();};
+  bindRange(()=>{dict={n:null,shown:false,used:[]};renderDictee();}); bindSay();
+}
+
+/* ---------- Nombre mystère ---------- */
+let mys={n:null,lo:0,hi:0,input:"",hist:[],msg:"",cls:"",done:false};
+function newMystery(){const r=range();mys={n:rnd(r),lo:r[0],hi:r[r.length-1],input:"",hist:[],msg:"",cls:"",done:false};}
+function renderMystere(){
+  if(mys.n===null) newMystery();
+  const r=range(), a=r[0], b=r[r.length-1];
+  const left=((mys.lo-a)/(b-a+1))*100, width=((mys.hi-mys.lo+1)/(b-a+1))*100;
+  main.innerHTML=`<section class="panel split">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <p class="rule" style="margin:0">J’ai choisi un nombre entre <em>${a}</em> et <em>${b}</em>. L’équipe <em>${S.turn+1}</em> cherche : elle dit un nombre <em>en français</em>. Chaque essai = 1 point. <em>Le moins de points gagne !</em></p>
+      ${rangeToggle()}
+      <div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${d}</button>`).join("")}
+        <button class="act" data-d="del">Effacer</button><button class="act" data-d="ok" style="grid-column:span 4">Valider</button></div>
+      <div><div class="row" style="justify-content:space-between"><span class="hint">${mys.lo}</span><span class="hint">Le nombre est ici</span><span class="hint">${mys.hi}</span></div>
+      <div class="track"><div style="left:${left}%;width:${width}%"></div></div></div>
+      <div class="hist">${mys.hist.map(h=>`<span>${h.g} ${h.s}</span>`).join("")}</div>
+    </div>
+    <div class="stage">
+      <div class="guess">${mys.input||'&nbsp;'}</div>
+      ${mys.input?`<div class="word">${hl(fr(+mys.input))}</div>`:''}
+      <div class="feedback ${mys.cls} pop">${mys.msg}</div>
+      ${mys.done?`${viz(mys.n)}<button class="btn big" id="again">Équipe suivante : nouveau nombre</button>`:''}
+    </div></section>`;
+  main.querySelectorAll(".pad button").forEach(btn=>btn.onclick=()=>{
+    if(mys.done) return; const d=btn.dataset.d;
+    if(d==="del"){mys.input="";}
+    else if(d==="ok"){ if(mys.input==="") return; const g=+mys.input;
+      if(g<a||g>b){mys.msg=`Entre ${a} et ${b} !`;mys.cls="moins";}
+      else { S.tries[S.turn]++;
+      if(g===mys.n){mys.hist.push({g,s:"✓"});const k=mys.hist.length;mys.msg=`Bravo ! C’est ${fr(g)} ! (${k} essai${k>1?'s':''})`;mys.cls="win";mys.done=true;say(`Bravo ! C'est ${fr(g)} !`);}
+      else if(g<mys.n){mys.msg="C’est plus !";mys.cls="plus";mys.lo=Math.max(mys.lo,g+1);say("C'est plus !");mys.hist.push({g,s:"↑"});}
+      else {mys.msg="C’est moins !";mys.cls="moins";mys.hi=Math.min(mys.hi,g-1);say("C'est moins !");mys.hist.push({g,s:"↓"});} }
+      if(!mys.done) mys.input=""; }
+    else { if(mys.input.length<3) mys.input=(mys.input+d).replace(/^0+(?=\d)/,""); mys.msg="";}
+    renderMystere(); renderTeams(); });
+  const ag=$("#again"); if(ag) ag.onclick=()=>{nextTurn();newMystery();renderMystere();renderTeams();};
+  bindRange(()=>{newMystery();renderMystere();});
+}
+
+/* ---------- Bingo ---------- */
+let bingo={called:[],last:null,show:false};
+function bingoRange(){const a=[];for(let i=0;i<=lv().hi;i++)a.push(i);return a;}
+function renderBingo(){
+  const r=bingoRange(); const left=r.filter(n=>!bingo.called.includes(n));
+  main.innerHTML=`<section class="panel ${bingo.board?'split':''}">
+    <div class="stage" style="min-height:auto">
+      <p class="rule" style="margin:0">Écoute le nombre et coche-le sur ton carton. Cartons de 0 à ${lv().hi}.</p>
+      ${bingo.last===null?`<div class="big-q">?</div>`:bingo.show?`<div class="digits pop">${bingo.last}</div><div class="word">${hl(fr(bingo.last))}</div>`:`<div class="big-q pop">${SPK}</div>`}
+      <div class="row" style="justify-content:center">
+        <button class="btn big" id="draw" ${left.length?'':'disabled'}>Tirer un nombre</button>
+        ${bingo.last!==null?`<button class="btn ghost" id="again">Réécouter</button><button class="btn ghost" id="slow">Lentement</button><button class="btn ghost" id="show">${bingo.show?'Cacher':'Montrer'} le chiffre</button>`:''}
+      </div>
+      <p class="hint">${bingo.called.length} nombres tirés · il en reste ${left.length}</p>
+      <div class="row" style="justify-content:center"><button class="btn ghost" id="board">${bingo.board?'Cacher':'Voir'} les nombres tirés</button><button class="btn ghost" id="newgame">Nouvelle partie</button></div>
+    </div>
+    ${bingo.board?`<div style="min-width:0"><p class="hint" style="margin-top:0">Pour vérifier un « Bingo ! » : les nombres tirés sont en jaune.</p>
+      <div class="tiles compact">${r.map(n=>`<div class="tile ${bingo.called.includes(n)?'called':''}"><b>${n}</b></div>`).join("")}</div></div>`:''}
+  </section>`;
+  $("#draw").onclick=()=>{const n=rnd(left);bingo.called.push(n);bingo.last=n;bingo.show=false;renderBingo();sayN(n);};
+  const g=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+  g("#again",()=>sayN(bingo.last)); g("#slow",()=>sayN(bingo.last,true));
+  g("#show",()=>{bingo.show=!bingo.show;renderBingo();});
+  g("#board",()=>{bingo.board=!bingo.board;renderBingo();});
+  g("#newgame",()=>{bingo={called:[],last:null,show:false};renderBingo();});
+}
+
+/* ---------- Quiz ---------- */
+let quiz=null;
+function makeQuiz(){
+  const r=range(); const qs=[]; const kinds=["ecoute","chiffre","mot"];
+  const picks=shuffle(r).slice(0,10);
+  picks.forEach((n,i)=>{const kind=kinds[i%3];
+    const near=shuffle(r.filter(x=>x!==n&&Math.abs(x-n)<=12)).slice(0,3);
+    while(near.length<3){const x=rnd(r);if(x!==n&&!near.includes(x))near.push(x);}
+    qs.push({n,kind,opts:shuffle([n,...near])});});
+  return {qs,i:0,chosen:null};
+}
+function renderQuiz(){
+  if(!quiz) quiz=makeQuiz();
+  if(quiz.i>=quiz.qs.length){
+    const best=Math.max(...S.teams);
+    main.innerHTML=`<section class="panel"><div class="stage"><div class="feedback win">Fin du quiz !</div>
+      <p class="rule">${S.teams.map((s,i)=>s===best?`Équipe ${i+1}`:null).filter(Boolean).join(" et ")} : bravo !</p>
+      <button class="btn big" id="restart">Nouveau quiz</button></div></section>`;
+    $("#restart").onclick=()=>{quiz=null;renderQuiz();}; return;}
+  const q=quiz.qs[quiz.i]; const done=quiz.chosen!==null;
+  const prompt= q.kind==="ecoute"?`<p class="rule" style="margin:0">Écoute. Quel est le nombre ?</p><div class="big-q pop">${SPK}</div>`
+    : q.kind==="chiffre"?`<p class="rule" style="margin:0">Comment dit-on ce nombre ?</p><div class="digits pop">${q.n}</div>`
+    : `<p class="rule" style="margin:0">Quel est ce nombre en chiffres ?</p><div class="word pop">${hl(fr(q.n))}</div>`;
+  const label=x=> q.kind==="chiffre"?hl(fr(x)):x;
+  main.innerHTML=`<section class="panel"><div class="row" style="justify-content:space-between">
+      <span class="hint">Question ${quiz.i+1} / ${quiz.qs.length} · c’est le tour de l’équipe ${S.turn+1}</span>${rangeToggle()}</div>
+    <div class="stage">${prompt}
+      ${q.kind==="ecoute"?`<div class="row" style="justify-content:center"><button class="btn" id="again">${SPK} Réécouter</button><button class="btn ghost" id="slow">Lentement</button></div>`:''}
+      <div class="opts">${q.opts.map((x,k)=>`<button class="opt ${done?(x===q.n?'good':x===quiz.chosen?'bad':''):''}" data-x="${x}"><kbd>${"ABCD"[k]}</kbd><span>${label(x)}</span></button>`).join("")}</div>
+      ${done?`<div class="feedback ${quiz.chosen===q.n?'plus':'moins'}">${quiz.chosen===q.n?'Bravo !':'Presque ! C’est '+q.n}</div><button class="btn big" id="next">Question suivante</button>`:''}
+    </div></section>`;
+  if(!done) main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{quiz.chosen=+b.dataset.x; if(quiz.chosen===q.n)point(); sayN(q.n); renderQuiz(); renderTeams();});
+  const nx=$("#next"); if(nx) nx.onclick=()=>{quiz.i++;quiz.chosen=null;nextTurn();renderQuiz();renderTeams(); const nq=quiz.qs[quiz.i]; if(nq&&nq.kind==="ecoute") sayN(nq.n);};
+  const ag=$("#again"); if(ag) ag.onclick=()=>sayN(q.n); const sl=$("#slow"); if(sl) sl.onclick=()=>sayN(q.n,true);
+  bindRange(()=>{quiz=null;renderQuiz();});
+}
+
+/* ---------- rendu ---------- */
+function resetGames(){dict={n:null,shown:false,used:[]};mys={n:null};bingo={called:[],last:null,show:false};quiz=null;step=0;cur=null;earN=null;cpage=0;stopChorus();}
+function render(){
+  renderHead(); if(S.mode!=="ecouter") stopChorus();
+  ({comprendre:renderComprendre,ecouter:renderEcouter,cahier:renderCahier,dictee:renderDictee,mystere:renderMystere,bingo:renderBingo,quiz:renderQuiz})[S.mode]();
+  renderTeams();
+}
+try{pickVoice();}catch(e){}
+const fsBtn=$("#fs");
+function fsLabel(){fsBtn.textContent=document.fullscreenElement?"✕ Quitter le plein écran":"⛶ Plein écran";}
+fsBtn.onclick=async()=>{try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){fsBtn.textContent="Plein écran : touche F11";} };
+document.addEventListener("fullscreenchange",fsLabel);
+render();
+</script>
+
+</body></html>
